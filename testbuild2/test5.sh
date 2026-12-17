@@ -8,6 +8,7 @@ for i in "${!drives[@]}"; do
     hd+=("${drives[$i]}" "${drivesize[$i]}")
 done
 
+while true; do
 drv=$(dialog --stdout --menu "The following drives listed below are the detected drives installed in the system. Please select one and press 'Ok'." 18 70 10 "${hd[@]}")
 exit=$?
 
@@ -23,11 +24,10 @@ else
     exit=$?
         if [[ "$exit" == 0 ]]; then
             tmux new-session -s cfdisk "echo 'cfdisk $drv' && sleep 5"
-        else
-            exit
+            break
         fi
 fi
+done
 
 echo $exit
 echo $drv
-
