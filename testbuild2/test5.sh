@@ -23,7 +23,7 @@ else
     dialog --title "Partitioning" --yesno "Selected: $drv\n\nThis will be the drive that will be partitioned.\n\nContinue?" 10 50
     exit=$?
         if [[ "$exit" == 0 ]]; then
-            tmux new-session -s cfdisk "echo 'cfdisk $drv' && sleep 5"
+            tmux new-session -s cfdisk "cfdisk $drv"
             break
         fi
 fi
