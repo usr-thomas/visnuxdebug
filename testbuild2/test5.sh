@@ -37,11 +37,11 @@ else
             break
         elif [[ "$cfd" == "1." ]]; then
             # sudo make me partitions plzzzz
-            parted -s /dev/$drv mklabel gpt
-            parted -s /dev/$drv mkpart boot fat32 1MiB 513MiB
-            parted -s /dev/$drv mkpart root ext4 513MiB 100%
+            parted -s $drv mklabel gpt
+            parted -s $drv mkpart boot fat32 1MiB 513MiB
+            parted -s $drv mkpart root ext4 513MiB 100%
             # dont forget this or else everything dies (boot flag)
-            parted -s /dev/$drv set 1 esp on
+            parted -s $drv set 1 esp on
             break
         fi
     fi
